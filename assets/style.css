@@ -672,7 +672,7 @@ pre[class*="language-"] {
 }
 html {
 	background: var(--frame-colour);
-	padding: calc(var(--rainbow-height) + var(--frame)) var(--frame) var(--frame);
+	padding-top: var(--rainbow-height);
 }
 body::before {
 	content: "";
@@ -683,9 +683,14 @@ body::before {
 	height: var(--rainbow-height);
 	background: var(--gradient);
 }
+/* The body's background colour is the frame colour, with the page colour
+   painted over it as an image. It looks the same, but iOS Safari tints the
+   status bar and toolbar areas from the body's background colour. */
 body {
-	min-height: calc(100vh - var(--rainbow-height) - 2 * var(--frame));
-	min-height: calc(100dvh - var(--rainbow-height) - 2 * var(--frame));
+	border: var(--frame) solid var(--frame-colour);
+	background: linear-gradient(var(--color-bg), var(--color-bg)) var(--frame-colour);
+	min-height: calc(100vh - var(--rainbow-height));
+	min-height: calc(100dvh - var(--rainbow-height));
 	padding: 2em 0 2em 2em;
 }
 @media all and (min-width: 800px) {
