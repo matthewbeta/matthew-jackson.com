@@ -652,9 +652,12 @@ pre[class*="language-"] {
 	border-radius: 3px;
 }
 /* ------------------------------------------------------------------
-   Frame: a rainbow bar across the top of the window, and a border
-   framing the page below it. The frame uses the text colour, so it
-   flips in dark mode and follows a post's theme.
+   Frame: a rainbow bar across the top of the page, and a border
+   framing the page below it. The frame wraps the whole document (it
+   scrolls with the page, it isn't pinned to the window). It uses the
+   text colour, so it flips in dark mode and follows a post's theme.
+   The <html> element is painted in the frame colour, so overscroll and
+   the iOS status bar area match it (see theme-color in layout.njk).
    ------------------------------------------------------------------ */
 :root {
 	--rainbow-height: 6px;
@@ -666,35 +669,32 @@ pre[class*="language-"] {
 		--frame: 1.5rem;
 	}
 }
+html {
+	background: var(--frame-colour);
+	padding: calc(var(--rainbow-height) + var(--frame)) var(--frame) var(--frame);
+}
 body::before {
 	content: "";
-	position: fixed;
+	position: absolute;
 	top: 0;
 	left: 0;
 	right: 0;
 	height: var(--rainbow-height);
 	background: var(--gradient);
-	z-index: 101;
-}
-body::after {
-	content: "";
-	position: fixed;
-	inset: var(--rainbow-height) 0 0 0;
-	border: var(--frame) solid var(--frame-colour);
-	pointer-events: none;
-	z-index: 100;
 }
 body {
-	padding: calc(2em + var(--frame) + var(--rainbow-height)) var(--frame) calc(2em + var(--frame)) calc(2em + var(--frame));
+	min-height: calc(100vh - var(--rainbow-height) - 2 * var(--frame));
+	min-height: calc(100dvh - var(--rainbow-height) - 2 * var(--frame));
+	padding: 2em 0 2em 2em;
 }
 @media all and (min-width: 800px) {
 	body {
-		padding: calc(4em + var(--frame) + var(--rainbow-height)) var(--frame) calc(4em + var(--frame)) calc(4em + var(--frame));
+		padding: 4em 0 4em 4em;
 	}
 }
 @media all and (min-width: 1000px) {
 	body {
-		padding-left: calc(8em + var(--frame));
+		padding-left: 8em;
 	}
 }
 

@@ -35,6 +35,15 @@ export function themeCss(theme, presets = {}) {
 	return out;
 }
 
+// The frame colour (the text colour) in light and dark mode, for the
+// theme-color meta tags that tint the browser bar to match the frame.
+export function frameColours(theme, presets = {}) {
+	const t = (typeof theme === "string" ? presets[theme] : theme) || {};
+	const light = t.light || "#f9f8f7";
+	const dark = t.dark || "#201C24";
+	return { light: dark, dark: t.fixed ? dark : light };
+}
+
 export default function (eleventyConfig) {
 	eleventyConfig.addPlugin(syntaxHighlight);
 	eleventyConfig.addPlugin(pluginRss);
@@ -57,6 +66,7 @@ export default function (eleventyConfig) {
 	eleventyConfig.addFilter("limit", (arr, limit) => arr.slice(0, limit));
 
 	eleventyConfig.addFilter("themeCss", themeCss);
+	eleventyConfig.addFilter("frameColours", frameColours);
 
 	// Every tag used on a blog post (except "blog" itself), for /blog/tags/<tag>/ pages
 	eleventyConfig.addCollection("blogTags", (api) => {
