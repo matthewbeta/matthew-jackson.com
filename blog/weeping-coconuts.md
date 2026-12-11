@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title: "Weeping coconuts"
 snippet: Culturally sitting on Frida Kahlo's weeping coconuts
 date: 2014-01-31

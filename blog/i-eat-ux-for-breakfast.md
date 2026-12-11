@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title:  "A tale of two porridges"
 date: 2013-04-03
 snippet: Matt realises that perfection is an impossibility and learns to ship the damn thing

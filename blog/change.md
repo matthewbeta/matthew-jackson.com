@@ -1,8 +1,6 @@
 ---
-layout: post.njk
 title: "Change and hope"
 snippet: ""
-tags: [blog]
 date: 2024-07-10
 ---
 

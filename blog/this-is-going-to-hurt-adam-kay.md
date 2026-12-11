@@ -1,8 +1,6 @@
 ---
-layout: post.njk
 title: "This is Going to Hurt - Adam Kay"
 snippet: "Matt read a book"
-tags: ['blog']
 date: 2019-01-02
 ---
 

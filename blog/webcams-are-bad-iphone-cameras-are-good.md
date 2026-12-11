@@ -1,10 +1,9 @@
 ---
-layout: post.njk
 title: "Webcams are bad. iPhone cameras are good"
 snippet: "This is a good rundown of how and why webcams are always bad"
 date: 2021-02-19
 link: 'https://reincubate.com/support/how-to/why-are-webcams-bad/#putting-them-to-the-test'
-tags: ['blog', 'links', 'webcam', 'iphone', remote working']
+tags: ['links', 'webcam', 'iphone', 'remote working']
 ---
 
 Reincubate are the makers of Camo, an app which lets you use your iPhone as a webcam. This is a good rundown of how and why webcams are always bad.

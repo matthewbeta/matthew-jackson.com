@@ -1,9 +1,7 @@
 ---
-layout: post.njk
 title: "How Monzo Hire Product Designers"
 snippet: "Thoughts on Monzo’s product designer application process"
 date: 2019-01-20
-tags: ['blog']
 css: |
   :root {
     --color-light: #f4f4f4;

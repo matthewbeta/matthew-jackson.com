@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title:  "Installing Sass and Compass on Mac or Windows"
 date: 2013-09-14
 snippet: Install Sass and Compass manually. Don't worry. Its super easy. 

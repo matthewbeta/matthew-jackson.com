@@ -1,9 +1,7 @@
 ---
-layout: post.njk
 title: "Sauce + Food"
 snippet: "Sauce-plus-food combinations. Do not @ me."
 date: 2018-05-03
-tags: ['blog']
 ---
 
 I recently tried Curry Würst (or tomato sauce with a side of frankfurter and chips). It was disgusting, but got me thinking about sauces. 

@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title:  "Converting an SVG Polyline to a Path with this one weird trick"
 snippet: Need to animate an SVG Polyline with CSS? Convert it to a path.
 date: 2015-07-27

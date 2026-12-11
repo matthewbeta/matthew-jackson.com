@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title: Node.js Child Process ENOENT Error on Windows (title for make SEO Good)
 snippet: Fixing an ENOENT Error running child_process on windows
 date: 2014-09-10

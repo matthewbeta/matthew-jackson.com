@@ -1,8 +1,6 @@
 ---
-layout: post.njk
 title: "Twenty Nineteen A.D."
 snippet: "Goodbye, 2018. You massive dick"
-tags: ['blog']
 date: 2019-01-01
 ---
 

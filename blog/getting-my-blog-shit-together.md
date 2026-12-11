@@ -1,8 +1,6 @@
 ---
-layout: post.njk
 title: "Getting my (blog) shit together"
 snippet: "Spring cleaning the old blog and making it as simple as possible to publish"
-tags: ['blog']
 date: 2018-04-13
 ---
 
@@ -28,7 +26,7 @@ Now I had SSL setup, I could finally the second thing on my shame list – setti
 ## Auditors
 Next was some general tidying up around the site. I used Chrome Dev Tools Audits to run a bit of a scan of the site. After a few accessibility and SEO tweaks I got some pretty ok scores:
 
-![A screen shot showing 100% scores for all audits in Chrome]({{ "/assets/audit-scores.png" | absolute_url }})
+![A screen shot showing 100% scores for all audits in Chrome](/assets/audit-scores.png)
 
 *N.B. I know this isn't the be-all-and-end-all but it was a pretty good benchmark - Good enough for my levels of effort.*
 

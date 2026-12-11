@@ -1,8 +1,6 @@
 ---
-layout: post.njk
 title: "Matilda"
 snippet: "A few things struck me yesterday during, and after, a theatre visit"
-tags: ['blog']
 date: 2019-01-04
 ---
 

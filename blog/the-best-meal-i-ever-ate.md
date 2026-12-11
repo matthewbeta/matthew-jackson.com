@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title: The best meal I ever ate
 snippet: A cycling adventure in Thailand
 date: 2018-04-02
@@ -60,7 +58,7 @@ of food. I don't really remember what, but I do
 remember a lot of banana leaf parcels, stuffed with a stodgy
 rice/coconut/banana... thing. Here is what it looked like.
 
-![A lump of sticky rice with a piece of banana in it, sitting on a banana leaf]({{ "/assets/stickyrice.jpg" | absolute_url }})
+![A lump of sticky rice with a piece of banana in it, sitting on a banana leaf](/assets/stickyrice.jpg)
 
 Reader, I could *literally* feel the energy going back into
 my body. The best thing I've ever eaten. It was ugly,

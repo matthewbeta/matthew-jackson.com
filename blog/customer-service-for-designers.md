@@ -1,9 +1,7 @@
 ---
-layout: post.njk
 title: "Notes on customer service"
 snippet: "Matt takes everything he knows about his previous career in customer service and applies it his current career in customer service."
 date: 2013-07-03
-tags: ['blog']
 ---
 
 <p class="lede">The following are some rules I've learned during several years of customer service jobs in my previous life as a senior complaint handler for a large financial institution. I have written them down as a note-to-self as I could do with being reminded sometimes. Thought maybe others might find them useful too:</p>

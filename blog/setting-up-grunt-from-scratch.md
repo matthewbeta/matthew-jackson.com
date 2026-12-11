@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title:  "Setting up Grunt from scratch"
 snippet: Grunt from scratch. We're gonna get in the command line in a minute. I promise it isn't gonna get weird.
 date: 2013-09-08
