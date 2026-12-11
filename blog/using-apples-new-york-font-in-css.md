@@ -3,14 +3,8 @@ title: "Using Apple's New York font in CSS"
 snippet: "A slight redesign"
 date: 2021-02-11
 tags: ['web', 'css', 'fonts', 'apple', 'new york', 'system fonts']
+theme: newyork
 css: |
-  :root {
-    --color-light: #F1DEDB;
-    --color-dark: #202020;
-  }
-  h1 {
-    font-family: var(--font-serif);
-  }
   h2 {
     font-family: ui-monospace, SFMono-Regular, ui-monospace, Monaco, monospace;
     font-weight: normal;

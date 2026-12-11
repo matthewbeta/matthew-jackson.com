@@ -20,5 +20,14 @@ layout: layout.njk
 			</p>
 		{% endif %}
 
+		{% set postTags = tags | reject("equalto", "blog") %}
+		{% if postTags | length %}
+		<ul class="tags" aria-label="Tags">
+			{% for tag in postTags %}
+			<li><a class="tag" href="/blog/tags/{{ tag | slugify }}/">{{ tag }}</a></li>
+			{% endfor %}
+		</ul>
+		{% endif %}
+
 	</article>
 </div>

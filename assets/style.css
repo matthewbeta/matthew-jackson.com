@@ -651,3 +651,85 @@ pre[class*="language-"] {
 	padding: 2em;
 	border-radius: 3px;
 }
+/* ------------------------------------------------------------------
+   Frame: a rainbow bar across the top of the window, and a border
+   framing the page below it. The frame uses the text colour, so it
+   flips in dark mode and follows a post's theme.
+   ------------------------------------------------------------------ */
+:root {
+	--rainbow-height: 6px;
+	--frame: 1rem;
+	--frame-colour: var(--color-fg);
+}
+@media all and (min-width: 800px) {
+	:root {
+		--frame: 1.5rem;
+	}
+}
+body::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--rainbow-height);
+	background: var(--gradient);
+	z-index: 101;
+}
+body::after {
+	content: "";
+	position: fixed;
+	inset: var(--rainbow-height) 0 0 0;
+	border: var(--frame) solid var(--frame-colour);
+	pointer-events: none;
+	z-index: 100;
+}
+body {
+	padding: calc(2em + var(--frame) + var(--rainbow-height)) var(--frame) calc(2em + var(--frame)) calc(2em + var(--frame));
+}
+@media all and (min-width: 800px) {
+	body {
+		padding: calc(4em + var(--frame) + var(--rainbow-height)) var(--frame) calc(4em + var(--frame)) calc(4em + var(--frame));
+	}
+}
+@media all and (min-width: 1000px) {
+	body {
+		padding-left: calc(8em + var(--frame));
+	}
+}
+
+/* ------------------------------------------------------------------
+   Tags: pill links under a post, styled like the editor's block buttons
+   ------------------------------------------------------------------ */
+.stack > .tags {
+	margin-top: 4em;
+}
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5em;
+	margin: 0;
+	padding: 0;
+	font-family: var(--font-sans);
+	font-size: .7em;
+}
+.tags > li + li {
+	margin-top: 0;
+}
+.tags li::before {
+	content: none;
+}
+.tag {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.5em;
+	margin: 0;
+	padding: 0 1em;
+	border: 1px solid var(--color-fg-light);
+	border-radius: 999px;
+	text-decoration: none;
+}
+.tag:hover,
+.tag:focus {
+	border-color: var(--color-fg);
+}
