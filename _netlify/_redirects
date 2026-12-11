@@ -1,2 +1,16 @@
 /notes /blog
 /notes/*	/blog/:splat
+# The home page used to paginate into /1/ to /13/
+/1 /blog/ 301
+/2 /blog/ 301
+/3 /blog/ 301
+/4 /blog/ 301
+/5 /blog/ 301
+/6 /blog/ 301
+/7 /blog/ 301
+/8 /blog/ 301
+/9 /blog/ 301
+/10 /blog/ 301
+/11 /blog/ 301
+/12 /blog/ 301
+/13 /blog/ 301

@@ -1,11 +1,6 @@
 ---
 layout: layout.njk
 title: Hello
-pagination:
-  data: collections.blog
-  size: 3
-  reverse: true
-  alias: posts
 ---
 <div class="wrapper">
 
@@ -20,7 +15,7 @@ pagination:
 
 		<h2>{{ home.latestPostsHeading }}</h2>
 
-{% for post in posts %}
+{% for post in collections.blog | reverse | limit(3) %}
   <article class="snippet border">
     <h3>
       <a href="{{ post.url | url }}">{{ post.data.title }}</a>
