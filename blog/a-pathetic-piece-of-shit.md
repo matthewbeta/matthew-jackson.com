@@ -1,9 +1,7 @@
 ---
-layout: post.njk
 title:  "This is a pathetic piece of shit"
 date: 2013-02-23
 snippet: Matt realises that perfection is an impossibility and learns to ship the damn thing
-tags: ['blog']
 ---
 
 <p class="lede">Nothing like a deadline to focus the mind, eh? I'm not trying to say "I don't want my client work to be perfect. Please take all my clients" but it is certainly easier to be pragmatic about things when you *need* to finish. </p>

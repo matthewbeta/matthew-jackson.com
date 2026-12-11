@@ -1,9 +1,7 @@
 ---
-layout: post.njk
 title: Find and Store your IP Address with Node
 snippet: how to use built in Node JS magic to get your own IP address for use in your grunt and gulpfile
 date: 2014-10-15
-tags: ['blog']
 ---
 
 <p class="lede">Say you are using Grunt or Gulp on a team. You need to have your Gulp or Gruntfile in version control so that any changes or improvements can be enjoyed (or endured) by everyone.</p>

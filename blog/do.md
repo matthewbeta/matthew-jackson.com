@@ -1,8 +1,6 @@
 ---
-layout: post.njk
 title:  "Do"
 snippet: You can wait for your boss to tell you to do it
-tags: ['blog']
 date: 2014-01-27
 ---
 

@@ -1,10 +1,9 @@
 ---
-layout: post.njk
 title: "Fewer Favicons"
 snippet: "Andrey Sitnik's post on using fewer favicons is just what I needed"
 date: 2021-02-18
 link: 'https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs'
-tags: ['blog', 'links', 'web', 'favicons']
+tags: ['links', 'web', 'favicons']
 ---
 
 Andrey Sitnik's post on [how to favicon in 2021](https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs) is right up my street as ostensibly its a lot less faff than doing all of the files we make as standard.

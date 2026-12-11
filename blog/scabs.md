@@ -1,9 +1,8 @@
 ---
-layout: post.njk
 title: "Scabs"
 snippet: ""
 date: 2021-04-19
-tags: ['blog', 'football', 'chelsea']
+tags: ['football', 'chelsea']
 ---
 
 You could make the argument that the outpouring of emotion and vitriol about the announcement yesterday is misplaced or disproportionate. Given everything that is wrong in the world, sport doesn't matter.

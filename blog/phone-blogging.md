@@ -1,8 +1,6 @@
 ---
-layout: post.njk
 title: "Phone Blogging (Phlogging)"
 snippet: "My new patented phone blogging setup"
-tags: ['blog']
 date: 2019-01-03
 ---
 

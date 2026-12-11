@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title: Javascript unit testing 101
 date: 2015-06-13
 snippet: Part of the reason I haven't been unit testing my Javascript is because I didn't really know how (shame-face emoji). Recently, I sat down and got my head around the practical implications of writing, running and passing JS unit tests.

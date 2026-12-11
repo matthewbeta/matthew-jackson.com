@@ -1,9 +1,8 @@
 ---
-layout: post.njk
 title: "Adding your latest post to your homepage in Eleventy"
 snippet: "How to add your most recent post to your homepage"
 date: 2021-02-15
-tags: ['blog', 'web', 'eleventy', '11ty']
+tags: ['web', 'eleventy', '11ty']
 ---
 
 This weekend I wanted to add my most recent blog post to my homepage. I googled how to do it but couldn't find the cut and paste code I wanted, so here it is.

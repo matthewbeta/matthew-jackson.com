@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title:  "Grunt workflow for compiling Sass & Compass and minifying Javascript"
 snippet: In this exciting installment, we're gonna plug everything in so you can see how amazers Grunt is
 date: 2013-09-17

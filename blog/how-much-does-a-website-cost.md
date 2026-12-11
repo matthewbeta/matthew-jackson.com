@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title: How much does a website cost?
 snippet: How much have you got?
 date: 2014-03-06

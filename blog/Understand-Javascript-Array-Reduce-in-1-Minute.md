@@ -1,6 +1,5 @@
 ---
-layout: post.njk
-tags: ['blog', 'link']
+tags: ['link']
 snippet: This really helped me get array.reduce
 title: 🔗 Understand Javascript Array Reduce in 1 Minute
 date: 2015-01-30

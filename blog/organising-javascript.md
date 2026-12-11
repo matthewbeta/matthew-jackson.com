@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title: Organising Javascript for beginners (like me)
 snippet:  I'm starting to wrap my tiny brain around some basic Javascript structuring and here's a brain fart containing some of what I understand
 date: 2014-10-18

@@ -11,16 +11,14 @@ pagination:
 
 	<article class="stack">
 		<header class="page-header">
-			<h1>Home</h1>
+			<h1>{{ home.heading }}</h1>
 		</header>
 
 		<div class="article stack">
 
-		<p>Hi. My name is Matt.</p>
+		{{ home.intro | markdown | safe }}
 
-		{# <p>You can <a href="/blog">read my (infrequent) blog</a> posts. I don't tweet much these days, but you can <a href="/thoughts">read my stream of consciousness</a>. I also post some <a href="/photos">photos</a> from time to time. You can see what I do by visiting <a href="//bluegg.co.uk">the best design agency in Wales</a>.</p> #}
-
-		<h2>Latest posts</h2>
+		<h2>{{ home.latestPostsHeading }}</h2>
 
 {% for post in posts %}
   <article class="snippet border">
@@ -32,28 +30,10 @@ pagination:
   </article>
 {% endfor %}
 
-	<p><a href="/blog">All posts</a></p>
+	<p><a href="/blog">{{ home.allPostsLinkText }}</a></p>
 
 	</div>
 
-		
-
-		{# {% set posts = collections.blog | reverse  %}
-
-		{% for post in posts %}
-		{% if loop.index0 < 5 %}
-		<article class="snippet border">
-			<h2>
-				<a href="{{ post.url | url }}">{{ post.data.title }}</a>
-			</h2>
-			<time datetime="{{ post.date | dateIso }}">{{ post.date | dateReadable }}</time>
-			<p>{{ post.data.snippet }}</p>
-		</article>
-		{% endif %}
-		{% endfor %}
-
-		<p><a href="/blog">More writing</a></p> #}
-		
 	</article>
 
 </div>

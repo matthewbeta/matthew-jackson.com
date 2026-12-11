@@ -1,10 +1,9 @@
 ---
-layout: post.njk
 title: "I don't miss the office"
 snippet: "I love this essay by Paul Ford. I just don't love going away to work"
 date: 2021-02-18
 link: 'https://www.wired.com/story/the-secret-essential-geography-of-the-office/'
-tags: ['blog', 'links', 'remote working']
+tags: ['links', 'remote working']
 ---
 
 I love this essay by Paul Ford. I just don't love *going* to work. This quote is absolutely me:

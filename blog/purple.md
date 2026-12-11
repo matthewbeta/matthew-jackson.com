@@ -1,6 +1,4 @@
 ---
-layout: post.njk
-tags: ['blog']
 title: Purple
 snippet: '#663399'
 date: 2014-06-12

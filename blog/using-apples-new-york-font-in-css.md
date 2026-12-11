@@ -1,9 +1,8 @@
 ---
-layout: post.njk
 title: "Using Apple's New York font in CSS"
 snippet: "A slight redesign"
 date: 2021-02-11
-tags: ['blog', 'web', 'css', 'fonts', 'apple', 'new york', 'system fonts']
+tags: ['web', 'css', 'fonts', 'apple', 'new york', 'system fonts']
 css: |
   :root {
     --color-light: #F1DEDB;

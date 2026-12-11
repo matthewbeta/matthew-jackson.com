@@ -1,9 +1,8 @@
 ---
-layout: post.njk
 title: "True Blue Bollocks"
 snippet: "A football post"
 date: 2021-01-31
-tags: ['blog', 'football', 'Chelsea']
+tags: ['football', 'chelsea']
 css: |
   :root {
     --color-light: #e9fcff;

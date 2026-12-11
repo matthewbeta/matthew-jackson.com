@@ -1,10 +1,9 @@
 ---
-layout: post.njk
 title: "Developer has mixed opinions about technology"
 snippet: ""
 date: 2021-02-16
 link: "https://www.viget.com/articles/what-i-love-hate-about-tailwind-css/"
-tags: ['blog', 'links']
+tags: ['links']
 ---
 
 Trevor Davis:

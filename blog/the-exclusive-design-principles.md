@@ -1,10 +1,8 @@
 ---
-layout: post.njk
 title: "The Exclusive Design Principles"
 snippet: ""
 date: 2022-11-08
 link: 'https://vasilis.nl/nerd/the-exclusive-design-principles/'
-tags: [blog]
 ---
 
 This post resonated with me. Some great points, like designing for one person. I especially love the  “Add nonsense” principle.
