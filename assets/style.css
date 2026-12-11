@@ -107,6 +107,8 @@ html, body {
 }
 html {
 	font-size: 100%;
+	/* Reserve scrollbar space so short and long pages line up */
+	scrollbar-gutter: stable;
 }
 @media all and (min-width: 800px) {
 	html {
@@ -164,7 +166,8 @@ a {
 	padding: .25em .5em;
 	margin: -.25em -.5em;
 	border-radius: 3px;
-	transition: all .2s ease-out;
+	/* Only animate the hover colours. `all` also animated size and spacing changes as the page settled. */
+	transition: background-color .2s ease-out, color .2s ease-out;
 }
 
 a:hover,
