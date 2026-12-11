@@ -17,17 +17,16 @@
 
 	<meta name="description" content="{% if snippet %}{{ snippet }}{% else %}Matthew Jackson makes websites{% endif %}">
 
-	{% if css %}
-
+	{% set themeStyles = theme | themeCss(themes) %}
+	{% if themeStyles or css %}
 	<style>
-			{{ css }}
+{{ themeStyles | safe }}{{ css | safe }}
 	</style>
-
 	{% endif %}
 	
 </head> 
 <body> 
-  <header class="header border">
+  <header class="header">
 		<nav class="nav">
     	<a href="/" class="logo">Matthew Jackson <span aria-hidden="true">    /</span></a>
 			<a href="/"{% if not ('/blog' in page.url) and not ('/contact' in page.url) and not ('/bookshelf' in page.url ) %}aria-current="page"{% endif %}>Home</a>

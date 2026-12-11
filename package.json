@@ -10,7 +10,18 @@
   "author": "@matthewbeta",
   "license": "ISC",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8"
+    "@11ty/eleventy": "^3.1.8",
+    "@floating-ui/dom": "^1.8.0",
+    "@tiptap/core": "^3.35.2",
+    "@tiptap/extension-bubble-menu": "^3.35.2",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/extensions": "^3.35.2",
+    "@tiptap/markdown": "^3.35.2",
+    "@tiptap/pm": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "esbuild": "^0.28.2",
+    "preact": "^10.29.8",
+    "yaml": "^2.9.1"
   },
   "dependencies": {
     "@11ty/eleventy-plugin-rss": "^2.0.4",

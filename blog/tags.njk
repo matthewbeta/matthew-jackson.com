@@ -1,0 +1,31 @@
+---
+layout: layout.njk
+eleventyExcludeFromCollections: true
+pagination:
+  data: collections.blogTags
+  size: 1
+  alias: tag
+permalink: "/blog/tags/{{ tag | slugify }}/"
+eleventyComputed:
+  title: "Posts tagged “{{ tag }}”"
+  snippet: "Posts about {{ tag }}"
+---
+<div class="wrapper">
+<div class="stack">
+<header class="page-header border">
+	<p><a href="/blog">Blog</a> / tags</p>
+	<h1>{{ tag }}</h1>
+</header>
+{% for post in collections[tag] | reverse %}
+{% if "blog" in post.data.tags %}
+  <article class="snippet border">
+    <h2>
+      <a href="{{ post.url | url }}">{{ post.data.title }}</a>
+    </h2>
+    <time datetime="{{ post.date | dateIso }}">{{ post.date | dateReadable }}</time>
+		<p>{{ post.data.snippet }}</p>
+  </article>
+{% endif %}
+{% endfor %}
+</div>
+</div>

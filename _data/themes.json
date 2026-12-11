@@ -1,0 +1,6 @@
+{
+  "default": { "name": "Site default" },
+  "pink": { "name": "Pink", "light": "#ff2965", "dark": "#f4f4f4", "mid": "rgb(125, 0, 36)", "fixed": true },
+  "blue": { "name": "True blue", "light": "#e9fcff", "dark": "#1e266a", "mid": "rgb(137, 135, 162)" },
+  "newyork": { "name": "New York", "light": "#F1DEDB", "dark": "#202020", "headingFont": "serif" }
+}
