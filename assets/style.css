@@ -182,7 +182,8 @@ h1, h2, h3, h4, h5, h6 {
 	font-family: var(--font-sans);
 }
 h1 {
-	font-size: 3.5em;
+	/* Shrink on narrow phones so long words don't run into the frame */
+	font-size: min(3.5em, 13vw);
 	line-height: 1.1;
 	font-weight: var(--weight-extra-bold);
 	margin-bottom: 1rem;
