@@ -1,6 +1,7 @@
 ---
 title: "Change and hope"
 date: 2024-07-10
+tags: [ web, writing ]
 ---
 
 It feels like a new years resolution vibe for me at the moment. So much is changing in and around me. Enough good, that I am hopeful fo rthe first time in a while. I feel excited, positive, and uneasy with it all. Stressed and anxious.
