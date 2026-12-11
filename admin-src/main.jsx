@@ -17,6 +17,8 @@ function useHash() {
 	return hash;
 }
 
+const GITHUB_MARK = "M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3";
+
 function Login({ onLogin }) {
 	const [error, setError] = useState(null);
 	const [busy, setBusy] = useState(false);
@@ -33,14 +35,26 @@ function Login({ onLogin }) {
 	};
 	return (
 		<div class="login">
-			<div class="rainbow" />
-			<div class="login-card">
-				<h1>Matthew Jackson</h1>
-				<p class="muted">Write and edit posts.</p>
-				<button type="button" class="btn btn-primary btn-large" disabled={busy} onClick={go}>
-					{busy ? "Waiting for GitHub…" : "Log in with GitHub"}
-				</button>
-				{error ? <p class="warn small" role="alert">{error}</p> : null}
+			<div class="login-frame">
+				<header class="login-head">
+					<a href="/">Matthew Jackson</a>
+					<span>/</span>
+					<span>Admin</span>
+				</header>
+				<main class="login-main">
+					<div class="login-copy">
+						<h1>Write<br />something.</h1>
+						<p class="login-lede">Posts, themes and the home page for matthew&#8209;jackson.com.</p>
+						<button type="button" class="login-button" disabled={busy} onClick={go}>
+							<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={GITHUB_MARK} /></svg>
+							<span>{busy ? "Waiting for GitHub…" : "Log in with GitHub"}</span>
+						</button>
+						{error ? <p class="login-error" role="alert">{error}</p> : (
+							<p class="login-note">Needs push access to the site’s GitHub repo.</p>
+						)}
+					</div>
+				</main>
+				<footer class="login-foot"><a href="/">← Back to the site</a></footer>
 			</div>
 		</div>
 	);
@@ -48,7 +62,9 @@ function Login({ onLogin }) {
 
 function App() {
 	const hash = useHash();
-	const [backend, setBackend] = useState(getBackend);
+	// Dev only: /admin/?login shows the login screen even when editing local files.
+	const forceLogin = process.env.NODE_ENV !== "production" && new URLSearchParams(location.search).has("login");
+	const [backend, setBackend] = useState(() => (forceLogin ? null : getBackend()));
 	const [posts, setPosts] = useState(null);
 	const [siteData, setSiteData] = useState({ tags: [], themes: {} });
 	const [loadError, setLoadError] = useState(null);
