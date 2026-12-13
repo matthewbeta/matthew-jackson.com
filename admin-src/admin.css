@@ -147,7 +147,15 @@ a { color: inherit; }
 		border-bottom: 1px solid var(--line); font-family: var(--sans);
 	}
 	.phone-toolbar .fmt-row { justify-content: space-between; }
-	.phone-toolbar .fmt-btn { width: 44px; height: 44px; border-radius: 8px; }
+	.phone-toolbar .fmt-btn { width: 44px; height: 44px; border-radius: 8px; flex: 0 1 44px; min-width: 0; }
+	.phone-toolbar .fmt-text { width: auto; flex: 0 0 auto; }
+	/* While typing, this replaces the top bar, and the post runs on behind Safari's floating bars */
+	.toolbar-save { display: none; flex: 0 0 auto; height: 36px; margin-left: 6px; font-weight: 600; }
+	.keyboard-open .toolbar-save { display: inline-flex; }
+	.keyboard-open .phone-toolbar { padding-top: calc(4px + env(safe-area-inset-top)); }
+	.keyboard-open .editor-screen:has(.phone-toolbar) { height: calc(var(--vv-height) + var(--vv-below)); }
+	.keyboard-open .editor-screen:has(.phone-toolbar) .topbar { display: none; }
+	.keyboard-open .editor-screen:has(.phone-toolbar) .editor-column { padding-bottom: calc(60px + var(--vv-below)); }
 	.phone-toolbar .fmt-btn:hover { background: transparent; }
 	.phone-toolbar .fmt-btn.is-active { background: var(--soft); }
 	.phone-toolbar .fmt-field input { background: var(--soft); min-width: 0; height: 36px; font-size: 16px; }
@@ -221,6 +229,7 @@ a { color: inherit; }
 .details-body p { margin: 0; }
 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; pointer-events: none; }
+.keyboard-open .toast { top: calc(var(--vv-top) + 68px); bottom: auto; }
 .toast span { display: block; max-width: min(90vw, 480px); padding: 12px 16px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 
 .show-narrow { display: none; }

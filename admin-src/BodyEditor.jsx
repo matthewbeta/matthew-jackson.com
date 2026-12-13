@@ -33,6 +33,10 @@ if (process.env.NODE_ENV !== "production") {
 	};
 }
 
+// Room to keep around the cursor when scrolling to it. The bottom grows with the
+// keyboard, because the post carries on behind it and Safari's floating bars.
+const cursorRoom = { top: 16, right: 0, bottom: 16, left: 0 };
+
 const isTouch = () => window.matchMedia("(max-width: 799px), (pointer: coarse)").matches;
 
 // Formatting buttons, shared by the desktop bubble and the phone toolbar.
@@ -100,7 +104,7 @@ function FormatButtons({ editor, onPickImage, compact }) {
 	);
 }
 
-export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyle, toolbarSlot }) {
+export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyle, toolbarSlot, saveButton }) {
 	const wrapRef = useRef();
 	const mountRef = useRef();
 	const fileRef = useRef();
@@ -134,11 +138,12 @@ export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyl
 			],
 			content: initial,
 			contentType: "markdown",
-			editorProps: { attributes: { class: "prose", "aria-label": "Post body" }, scrollMargin: 16, scrollThreshold: 16 },
+			editorProps: { attributes: { class: "prose", "aria-label": "Post body" }, scrollMargin: cursorRoom, scrollThreshold: cursorRoom },
 			onUpdate: () => onChange(),
 			onTransaction: () => setTick((t) => t + 1),
 			onFocus: () => setFocused(true),
-			onBlur: () => setFocused(false),
+			// Keep the phone toolbar while its own link or alt text field is in use.
+			onBlur: ({ event }) => { if (!event?.relatedTarget?.closest?.(".phone-toolbar")) setFocused(false); },
 		});
 		apiRef.current = { getMarkdown: () => ed.getMarkdown(), focus: () => ed.commands.focus("end") };
 		if (process.env.NODE_ENV !== "production") window.__editor = ed;
@@ -177,10 +182,18 @@ export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyl
 		const vv = window.visualViewport;
 		if (!vv || !editor) return;
 		const reveal = () => requestAnimationFrame(() => {
-			if (!editor.isDestroyed && editor.isFocused) editor.commands.scrollIntoView();
+			const below = getComputedStyle(document.documentElement).getPropertyValue("--vv-below");
+			cursorRoom.bottom = 16 + (parseFloat(below) || 0);
+			if (!editor.isDestroyed && editor.isFocused && editor.state.selection.empty) editor.commands.scrollIntoView();
 		});
+		reveal();
 		vv.addEventListener("resize", reveal);
-		return () => vv.removeEventListener("resize", reveal);
+		editor.on("selectionUpdate", reveal);
+		return () => {
+			vv.removeEventListener("resize", reveal);
+			editor.off("selectionUpdate", reveal);
+			cursorRoom.bottom = 16;
+		};
 	}, [editor]);
 
 	const insert = (fn) => { setMenuOpen(false); fn(editor.chain().focus()).run(); };
@@ -222,12 +235,17 @@ export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyl
 						</div>
 					) : null}
 					{editor && focused && toolbarSlot ? createPortal(
-						<div class="phone-toolbar">
+						<div class="phone-toolbar" onFocusOut={(e) => {
+							const to = e.relatedTarget;
+							if (!e.currentTarget.contains(to) && !editor.view.dom.contains(to)) setFocused(false);
+						}}>
 							<FormatButtons editor={editor} onPickImage={pickImage} compact />
 							<button type="button" class="fmt-btn" aria-label="Hide keyboard"
-								onMouseDown={(e) => e.preventDefault()} onClick={() => editor.commands.blur()}>
+								onMouseDown={(e) => e.preventDefault()} onClick={() => document.activeElement?.blur()}>
 								<Icon name="down" />
 							</button>
+							<button type="button" class="btn btn-small toolbar-save" disabled={saveButton.disabled}
+								onMouseDown={(e) => e.preventDefault()} onClick={saveButton.onClick}>{saveButton.label}</button>
 						</div>,
 						toolbarSlot,
 					) : null}

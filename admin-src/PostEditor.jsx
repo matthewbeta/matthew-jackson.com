@@ -61,12 +61,15 @@ function useKeyboardFit() {
 			root.classList.remove("keyboard-open");
 			root.style.removeProperty("--vv-top");
 			root.style.removeProperty("--vv-height");
+			root.style.removeProperty("--vv-below");
 		};
 		const update = () => {
 			const open = Math.abs(vv.scale - 1) < 0.01 && root.clientHeight - vv.height > 120;
 			if (!open) return clear();
 			root.style.setProperty("--vv-top", `${vv.offsetTop}px`);
 			root.style.setProperty("--vv-height", `${vv.height}px`);
+			// Covered by the keyboard and Safari's floating bars
+			root.style.setProperty("--vv-below", `${root.clientHeight - vv.height}px`);
 			root.classList.add("keyboard-open");
 		};
 		update();
@@ -343,6 +346,7 @@ export function PostEditor({ backend, slug, siteData, onSaved, toast }) {
 							onInput={(e) => { set({ title: e.currentTarget.value.replace(/\n/g, " ") }); autoGrow(e.currentTarget); }}
 							onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); apiRef.current?.focus(); } }} />
 						<BodyEditor key={editorKey} initial={body} mode={mode} apiRef={apiRef} onImage={onImage} toolbarSlot={toolbarSlot}
+							saveButton={{ label: post.draft ? "Save" : "Update", disabled: saving || !dirty, onClick: () => save({}) }}
 							onChange={() => setDirty(true)} />
 					</div>
 				</main>
