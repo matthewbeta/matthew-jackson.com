@@ -4,7 +4,7 @@ date: 2026-12-12
 tags: [ streaming, advertising, ux ]
 ---
 
-You are with your loved ones, in your favourite restaurant. You sit chatting, hungry, and full of anticipation for the dinner being prepared. After a couple of false alarms, you finally see your order heading for the table, the waiter motions to put your plates down. Then, suddenly stops. He smiles at all of you hovering the plates tantalising close. Instead of placing them down, he instead asks “Hi everyone. Do you know we also serve pasta here?”.
+You are with your loved ones, in your favourite restaurant. You sit chatting, hungry, and full of anticipation for the dinner being prepared. After a couple of false alarms, you finally see your order heading for the table. The waiter motions to put your plates down. Then, suddenly stops. He smiles at all of you hovering the plates tantalising close. Instead of placing them on the table, he instead asks “Hi everyone. Do you know we also serve pasta here?”.
 
 If this happened to you, you’d think the waiter was mentally unwell. The first answer is probably “Yeah. We spent 10 minutes looking at a menu of all the food you do. We picked the food you are currently stopping us from eating”. 
 
