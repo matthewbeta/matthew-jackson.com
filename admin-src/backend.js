@@ -105,24 +105,34 @@ export function getBackend() {
 export function logout() { localStorage.removeItem(TOKEN_KEY); }
 
 // GitHub login through Netlify's OAuth provider (the same flow Decap CMS uses).
+// On phones the "popup" is a new tab, so closing it is what brings you back here.
 export function login() {
 	return new Promise((resolve, reject) => {
+		// "_blank", not a fixed name: a tab left over from an earlier login would
+		// have that name, and logging in from it would replace the admin itself.
 		const popup = window.open(
 			`https://api.netlify.com/auth?provider=github&site_id=${NETLIFY_SITE}&scope=public_repo`,
-			"github-login",
+			"_blank",
 			"width=960,height=640",
 		);
 		if (!popup) return reject(new Error("The login window was blocked. Allow pop-ups for this site and try again."));
+		let closedChecks = 0;
+		const finish = () => {
+			window.removeEventListener("message", onMessage);
+			clearInterval(timer);
+			popup.close();
+		};
 		const onMessage = (e) => {
-			if (e.origin !== "https://api.netlify.com") return;
+			if (e.origin !== "https://api.netlify.com" || e.source !== popup) return;
 			if (e.data === "authorizing:github") {
 				popup.postMessage(e.data, e.origin);
 				return;
 			}
 			const m = typeof e.data === "string" && e.data.match(/^authorization:github:(success|error):(.*)$/s);
 			if (!m) return;
-			window.removeEventListener("message", onMessage);
-			const payload = JSON.parse(m[2]);
+			finish();
+			let payload = {};
+			try { payload = JSON.parse(m[2]); } catch { /* reported below as a failed login */ }
 			if (m[1] === "success" && payload.token) {
 				localStorage.setItem(TOKEN_KEY, payload.token);
 				resolve(new GitHubBackend(payload.token));
@@ -130,6 +140,13 @@ export function login() {
 				reject(new Error(payload.message || "GitHub login failed."));
 			}
 		};
+		// Closed by hand before finishing: free the button. The second check gives
+		// a message that's already on its way time to arrive.
+		const timer = setInterval(() => {
+			if (!popup.closed || ++closedChecks < 2) return;
+			finish();
+			reject(new Error("The login window was closed before it finished. Try again."));
+		}, 700);
 		window.addEventListener("message", onMessage);
 	});
 }
