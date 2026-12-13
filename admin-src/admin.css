@@ -79,6 +79,7 @@ a { color: inherit; }
 
 /* Editor layout */
 .editor-screen { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.keyboard-open .editor-screen { position: fixed; top: var(--vv-top); left: 0; right: 0; height: var(--vv-height); }
 .editor-layout { flex: 1 1 auto; display: flex; min-height: 0; position: relative; }
 .editor-surface {
 	--color-light: #f9f8f7; --color-dark: #201C24; --color-mid: #80797b; --heading-font: var(--sans);
@@ -142,11 +143,9 @@ a { color: inherit; }
 .phone-toolbar { display: none; }
 @media (max-width: 799px), (pointer: coarse) {
 	.phone-toolbar {
-		display: flex; align-items: center; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-		transform: translateY(-100%); padding: 4px 6px; background: var(--paper); color: var(--ink);
-		border-top: 1px solid var(--line); font-family: var(--sans);
+		display: flex; align-items: center; padding: 4px 6px; background: var(--paper); color: var(--ink);
+		border-bottom: 1px solid var(--line); font-family: var(--sans);
 	}
-	.phone-toolbar[style] { bottom: auto; }
 	.phone-toolbar .fmt-row { justify-content: space-between; }
 	.phone-toolbar .fmt-btn { width: 44px; height: 44px; border-radius: 8px; }
 	.phone-toolbar .fmt-btn:hover { background: transparent; }

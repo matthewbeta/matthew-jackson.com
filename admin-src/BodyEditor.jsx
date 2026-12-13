@@ -1,4 +1,5 @@
 import { render } from "preact";
+import { createPortal } from "preact/compat";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { Editor } from "@tiptap/core";
 import StarterKit from "@tiptap/starter-kit";
@@ -99,7 +100,7 @@ function FormatButtons({ editor, onPickImage, compact }) {
 	);
 }
 
-export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyle }) {
+export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyle, toolbarSlot }) {
 	const wrapRef = useRef();
 	const mountRef = useRef();
 	const fileRef = useRef();
@@ -108,7 +109,6 @@ export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyl
 	const [tick, setTick] = useState(0);
 	const [inserter, setInserter] = useState(null);
 	const [menuOpen, setMenuOpen] = useState(false);
-	const [toolbarTop, setToolbarTop] = useState(null);
 	const [focused, setFocused] = useState(false);
 
 	const pickImage = () => fileRef.current?.click();
@@ -134,7 +134,7 @@ export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyl
 			],
 			content: initial,
 			contentType: "markdown",
-			editorProps: { attributes: { class: "prose", "aria-label": "Post body" } },
+			editorProps: { attributes: { class: "prose", "aria-label": "Post body" }, scrollMargin: 16, scrollThreshold: 16 },
 			onUpdate: () => onChange(),
 			onTransaction: () => setTick((t) => t + 1),
 			onFocus: () => setFocused(true),
@@ -172,16 +172,16 @@ export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyl
 		setInserter({ top: coords.top - box.top + (coords.bottom - coords.top) / 2 });
 	}, [editor, tick, focused]);
 
-	// Keep the phone toolbar just above the on-screen keyboard.
+	// When the keyboard opens the editor gets shorter: keep the cursor in view.
 	useEffect(() => {
 		const vv = window.visualViewport;
-		if (!vv) return;
-		const update = () => setToolbarTop(vv.offsetTop + vv.height);
-		update();
-		vv.addEventListener("resize", update);
-		vv.addEventListener("scroll", update);
-		return () => { vv.removeEventListener("resize", update); vv.removeEventListener("scroll", update); };
-	}, []);
+		if (!vv || !editor) return;
+		const reveal = () => requestAnimationFrame(() => {
+			if (!editor.isDestroyed && editor.isFocused) editor.commands.scrollIntoView();
+		});
+		vv.addEventListener("resize", reveal);
+		return () => vv.removeEventListener("resize", reveal);
+	}, [editor]);
 
 	const insert = (fn) => { setMenuOpen(false); fn(editor.chain().focus()).run(); };
 
@@ -221,14 +221,15 @@ export function BodyEditor({ initial, mode, onChange, onImage, apiRef, themeStyl
 							) : null}
 						</div>
 					) : null}
-					{editor && focused ? (
-						<div class="phone-toolbar" style={toolbarTop ? { top: `${toolbarTop}px` } : null}>
+					{editor && focused && toolbarSlot ? createPortal(
+						<div class="phone-toolbar">
 							<FormatButtons editor={editor} onPickImage={pickImage} compact />
 							<button type="button" class="fmt-btn" aria-label="Hide keyboard"
 								onMouseDown={(e) => e.preventDefault()} onClick={() => editor.commands.blur()}>
 								<Icon name="down" />
 							</button>
-						</div>
+						</div>,
+						toolbarSlot,
 					) : null}
 				</>
 			) : (

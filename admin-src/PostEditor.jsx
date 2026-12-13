@@ -49,6 +49,33 @@ function timeAgo(ts, now) {
 	return new Date(ts).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
 
+// iOS lays the page out as if the keyboard weren't there, then slides it around.
+// While the keyboard is open, pin the editor to the part of the screen that's left
+// (see .keyboard-open in admin.css).
+function useKeyboardFit() {
+	useEffect(() => {
+		const vv = window.visualViewport;
+		if (!vv) return;
+		const root = document.documentElement;
+		const clear = () => {
+			root.classList.remove("keyboard-open");
+			root.style.removeProperty("--vv-top");
+			root.style.removeProperty("--vv-height");
+		};
+		const update = () => {
+			const open = Math.abs(vv.scale - 1) < 0.01 && root.clientHeight - vv.height > 120;
+			if (!open) return clear();
+			root.style.setProperty("--vv-top", `${vv.offsetTop}px`);
+			root.style.setProperty("--vv-height", `${vv.height}px`);
+			root.classList.add("keyboard-open");
+		};
+		update();
+		vv.addEventListener("resize", update);
+		vv.addEventListener("scroll", update);
+		return () => { vv.removeEventListener("resize", update); vv.removeEventListener("scroll", update); clear(); };
+	}, []);
+}
+
 export function PostEditor({ backend, slug, siteData, onSaved, toast }) {
 	const isNewRoute = !slug;
 	const [post, setPost] = useState(null);
@@ -62,6 +89,8 @@ export function PostEditor({ backend, slug, siteData, onSaved, toast }) {
 	const [restore, setRestore] = useState(null);
 	const [settingsOpen, setSettingsOpen] = useState(() => wide() && localStorage.getItem("admin:settings") !== "closed");
 	const [now, setNow] = useState(Date.now());
+	const [toolbarSlot, setToolbarSlot] = useState(null);
+	useKeyboardFit();
 	const docRef = useRef(null);
 	const shaRef = useRef(null);
 	const apiRef = useRef(null);
@@ -287,6 +316,7 @@ export function PostEditor({ backend, slug, siteData, onSaved, toast }) {
 					</button>
 				</div>
 			</header>
+			<div ref={setToolbarSlot} />
 
 			<div class="editor-layout">
 				<main class={`editor-surface${resolveTheme(post.theme, siteData.themes).fixed ? " is-fixed" : ""}`} style={style}>
@@ -312,7 +342,7 @@ export function PostEditor({ backend, slug, siteData, onSaved, toast }) {
 							value={post.title}
 							onInput={(e) => { set({ title: e.currentTarget.value.replace(/\n/g, " ") }); autoGrow(e.currentTarget); }}
 							onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); apiRef.current?.focus(); } }} />
-						<BodyEditor key={editorKey} initial={body} mode={mode} apiRef={apiRef} onImage={onImage}
+						<BodyEditor key={editorKey} initial={body} mode={mode} apiRef={apiRef} onImage={onImage} toolbarSlot={toolbarSlot}
 							onChange={() => setDirty(true)} />
 					</div>
 				</main>
