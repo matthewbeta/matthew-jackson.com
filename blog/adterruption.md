@@ -2,6 +2,7 @@
 title: Adterruptions
 date: 2026-12-12
 tags: [ streaming, advertising, ux ]
+snippet: Streaming services insane approach to promoting series and films to me
 ---
 
 You are with your loved ones, in your favourite restaurant. You sit chatting, hungry, and full of anticipation for the dinner being prepared. After a couple of false alarms, you finally see your order heading for the table. The waiter motions to put your plates down. Then, suddenly stops. He smiles at all of you hovering the plates tantalising close. Instead of placing them on the table, he instead asks “Hi everyone. Do you know we also serve pasta here?”.
