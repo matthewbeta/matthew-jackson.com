@@ -15,7 +15,7 @@ I’ve been playing around with Claude a lot for work and trying to see how it c
 
 My initial (and usual) thought was, I could probably build an app or website to help me. But whilst that would be fun it’s not really getting the job done. 
 
-The big change as we start to use AI more broadly is the lack of need for interface at all. Essentially all apps are just ways of reading and updating data. A nice interface over a spreadsheet. 
+The big change as we start to use AI is the lack of need for interface at all. Essentially all apps are just ways of reading and updating data. A nice interface over a spreadsheet. 
 
 It started with integrating Claude with the list app we use for shopping and to store recipes. It can now help me to plan my meals for the week, and add items to my shopping list. 
 
