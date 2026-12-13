@@ -188,7 +188,7 @@ function ThemePicker({ theme, presets, onChange, onSaveTheme }) {
 	);
 }
 
-export function Settings({ post, set, allTags, presets, onSaveTheme, isNew, wasPublished, onClose, onDelete }) {
+export function Settings({ post, set, allTags, presets, onSaveTheme, isNew, wasPublished, onClose, onDelete, mode, onSwitchMode, viewUrl }) {
 	return (
 		<aside class="settings" aria-label="Post settings">
 			<div class="sheet-handle" aria-hidden="true" />
@@ -197,6 +197,16 @@ export function Settings({ post, set, allTags, presets, onSaveTheme, isNew, wasP
 				<button type="button" class="btn btn-quiet settings-done" onClick={onClose}>Done</button>
 			</div>
 			<div class="settings-body">
+				{/* Phones only: these sit in the top bar on wider screens */}
+				<div class="settings-actions show-narrow">
+					<button type="button" class="btn" onClick={onSwitchMode}>
+						{mode === "visual" ? "Edit as Markdown" : "Visual editor"}
+					</button>
+					{viewUrl ? (
+						<a class="btn" href={viewUrl} target="_blank" rel="noopener">View post <Icon name="external" size={14} /></a>
+					) : null}
+				</div>
+
 				<div class="field">
 					<label class="label" for="slug">URL</label>
 					<div class="input-affix">

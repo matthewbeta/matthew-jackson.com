@@ -270,7 +270,7 @@ export function PostEditor({ backend, slug, siteData, onSaved, toast }) {
 						</a>
 					) : null}
 					{post.draft ? (
-						<button type="button" class="btn hide-narrow" disabled={saving} onClick={() => save({})}>Save draft</button>
+						<button type="button" class="btn" disabled={saving} onClick={() => save({})}>Save draft</button>
 					) : null}
 					<button type="button" class="btn btn-primary" disabled={saving || (!post.draft && !dirty)}
 						onClick={() => save({ publish: post.draft })}>
@@ -316,7 +316,9 @@ export function PostEditor({ backend, slug, siteData, onSaved, toast }) {
 					<>
 						<div class="sheet-backdrop" onClick={toggleSettings} />
 						<Settings post={post} set={set} allTags={siteData.tags} presets={siteData.themes} onSaveTheme={siteData.saveTheme} isNew={isNew}
-							wasPublished={wasPublished} onClose={toggleSettings} onDelete={onDelete} />
+							wasPublished={wasPublished} onClose={toggleSettings} onDelete={onDelete}
+							mode={mode} onSwitchMode={() => { switchMode(); toggleSettings(); }}
+							viewUrl={!post.draft && !isNew ? `/blog/${post.originalSlug}/` : null} />
 					</>
 				) : null}
 			</div>

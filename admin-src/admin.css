@@ -232,6 +232,11 @@ a { color: inherit; }
 	.status { max-width: 34vw; }
 	.hide-narrow { display: none; }
 	.show-narrow { display: inline-flex; }
+	.settings-actions { gap: 8px; }
+	.settings-actions .btn { flex: 1 1 0; height: 44px; font-size: 15px; }
+	/* Back, Save draft, Publish and settings must fit; the status text gives way */
+	.editor-screen .topbar-actions { flex: 0 0 auto; gap: 6px; }
+	.editor-screen .back { flex: 0 0 auto; }
 	.btn-primary { border-radius: 18px; }
 	.editor-column { padding: 28px 22px 140px; }
 	.prose { font-size: 18px; line-height: 1.6; }
