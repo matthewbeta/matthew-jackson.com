@@ -19,7 +19,8 @@ function useHash() {
 
 const GITHUB_MARK = "M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3";
 
-function Login({ onLogin }) {
+// `onDismiss` is set when the login expired mid-session and this covers the editor.
+function Login({ onLogin, onDismiss }) {
 	const [error, setError] = useState(null);
 	const [busy, setBusy] = useState(false);
 	const go = async () => {
@@ -43,8 +44,17 @@ function Login({ onLogin }) {
 				</header>
 				<main class="login-main">
 					<div class="login-copy">
-						<h1>Write<br />something.</h1>
-						<p class="login-lede">Posts, themes and the home page for matthew&#8209;jackson.com.</p>
+						{onDismiss ? (
+							<>
+								<h1>Log in<br />again.</h1>
+								<p class="login-lede">Your GitHub login has expired. Log in to carry on where you left off.</p>
+							</>
+						) : (
+							<>
+								<h1>Write<br />something.</h1>
+								<p class="login-lede">Posts, themes and the home page for matthew&#8209;jackson.com.</p>
+							</>
+						)}
 						<button type="button" class="login-button" disabled={busy} onClick={go}>
 							<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={GITHUB_MARK} /></svg>
 							<span>{busy ? "Waiting for GitHub…" : "Log in with GitHub"}</span>
@@ -54,7 +64,11 @@ function Login({ onLogin }) {
 						)}
 					</div>
 				</main>
-				<footer class="login-foot"><a href="/">← Back to the site</a></footer>
+				<footer class="login-foot">
+					{onDismiss
+						? <button type="button" class="linklike" onClick={onDismiss}>Not now</button>
+						: <a href="/">← Back to the site</a>}
+				</footer>
 			</div>
 		</div>
 	);
@@ -65,6 +79,7 @@ function App() {
 	// Dev only: /admin/?login shows the login screen even when editing local files.
 	const forceLogin = process.env.NODE_ENV !== "production" && new URLSearchParams(location.search).has("login");
 	const [backend, setBackend] = useState(() => (forceLogin ? null : getBackend()));
+	const [expired, setExpired] = useState(false);
 	const [posts, setPosts] = useState(null);
 	const [siteData, setSiteData] = useState({ tags: [], themes: {} });
 	const [loadError, setLoadError] = useState(null);
@@ -75,6 +90,8 @@ function App() {
 		clearTimeout(toast.t);
 		toast.t = setTimeout(() => setToastMsg(null), 4500);
 	}, []);
+
+	useEffect(() => { if (backend) backend.onExpired = () => setExpired(true); }, [backend]);
 
 	const refresh = useCallback(async () => {
 		if (!backend) return;
@@ -140,7 +157,13 @@ function App() {
 
 	return (
 		<>
-			{screen}
+			{/* The screen stays mounted under an expired login, so unsaved edits survive */}
+			<div class="screen" inert={expired}>{screen}</div>
+			{expired ? (
+				<div class="login-overlay" role="dialog" aria-modal="true" aria-label="Log in again">
+					<Login onLogin={(b) => { setBackend(b); setExpired(false); }} onDismiss={() => setExpired(false)} />
+				</div>
+			) : null}
 			<div class="toast" role="status" aria-live="polite">{toastMsg ? <span>{toastMsg}</span> : null}</div>
 		</>
 	);

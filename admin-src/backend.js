@@ -37,6 +37,7 @@ class LocalBackend {
 
 class GitHubBackend {
 	label = "GitHub";
+	onExpired = null; // called when GitHub rejects the token
 	constructor(token) { this.token = token; }
 	async request(method, url, body) {
 		const res = await fetch(`https://api.github.com${url}`, {
@@ -48,7 +49,12 @@ class GitHubBackend {
 			},
 			body: body ? JSON.stringify(body) : undefined,
 		});
-		if (res.status === 401) { logout(); throw new Error("Your GitHub login has expired. Log in again."); }
+		if (res.status === 401) {
+			// Only forget this token: a late reply mustn't wipe a newer login.
+			if (localStorage.getItem(TOKEN_KEY) === this.token) logout();
+			this.onExpired?.();
+			throw new Error("Your GitHub login has expired. Log in again.");
+		}
 		if (!res.ok) {
 			const err = await res.json().catch(() => ({}));
 			throw new Error(err.message || res.statusText);

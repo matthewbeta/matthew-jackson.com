@@ -310,6 +310,9 @@ a { color: inherit; }
 .login-foot { font-size: 13px; }
 .login-foot a { color: var(--muted); text-decoration: none; }
 .login-foot a:hover { color: var(--ink); }
+.login-foot .linklike { min-height: 44px; color: var(--muted); }
+.login-overlay { position: fixed; inset: 0; z-index: 45; overflow-y: auto; }
+.screen { display: contents; }
 
 
 @media (max-width: 799px) {

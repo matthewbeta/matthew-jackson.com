@@ -17,10 +17,12 @@ export function HomeEditor({ backend, toast }) {
 	const [error, setError] = useState(null);
 
 	useEffect(() => {
+		if (data) return; // logged in again: keep what's being edited
+		setError(null);
 		backend.readFile("_data/home.json")
 			.then((f) => { setData(JSON.parse(f.content)); setSha(f.sha); })
 			.catch((err) => setError(err.message));
-	}, []);
+	}, [backend]);
 
 	const save = async () => {
 		setSaving(true);

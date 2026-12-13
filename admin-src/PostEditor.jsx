@@ -72,6 +72,8 @@ export function PostEditor({ backend, slug, siteData, onSaved, toast }) {
 
 	// Load the post (or start a new one).
 	useEffect(() => {
+		if (post) return; // logged in again: keep what's being edited
+		setError(null);
 		let cancelled = false;
 		(async () => {
 			try {
@@ -102,19 +104,20 @@ export function PostEditor({ backend, slug, siteData, onSaved, toast }) {
 			}
 		})();
 		return () => { cancelled = true; };
-	}, [slug]);
+	}, [slug, backend]);
 
 	useEffect(() => { const t = setInterval(() => setNow(Date.now()), 15000); return () => clearInterval(t); }, []);
 	useEffect(() => { autoGrow(titleRef.current); }, [post?.title, editorKey]);
 
 	// Keep a copy of unsaved work in this browser.
+	const keepCopy = () => {
+		const { wasDraft, ...fields } = post;
+		localStorage.setItem(AUTOSAVE(isNew ? "new" : post.originalSlug),
+			JSON.stringify({ fields, body: apiRef.current?.getMarkdown() ?? body, at: Date.now() }));
+	};
 	useEffect(() => {
 		if (!dirty || !post) return;
-		const t = setTimeout(() => {
-			const { wasDraft, ...fields } = post;
-			localStorage.setItem(AUTOSAVE(isNew ? "new" : post.originalSlug),
-				JSON.stringify({ fields, body: apiRef.current?.getMarkdown() ?? body, at: Date.now() }));
-		}, 800);
+		const t = setTimeout(keepCopy, 800);
 		return () => clearTimeout(t);
 	}, [dirty, post, now]);
 
@@ -225,6 +228,7 @@ export function PostEditor({ backend, slug, siteData, onSaved, toast }) {
 			onSaved();
 			if (isNewRoute || renamed) history.replaceState(null, "", `#/post/${post.slug}`);
 		} catch (err) {
+			keepCopy();
 			toast(/changed|sha|409|does not match/i.test(err.message)
 				? "This post was changed somewhere else. Copy your text, then reload to get the latest version."
 				: `Couldn’t save: ${err.message}`);
