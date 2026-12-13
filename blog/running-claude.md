@@ -7,9 +7,9 @@ tags: [ ai, life, fitness ]
 
 2025 was a bag of shit. 
 
-Firstly in February, I fell awkwardly when bouldering and tore my ACL. After a year of getting my fitness in some kind of order, having trained for and run a 10k in the autumn and climbing regularly 2 times a week I was feeling probably the best shape post 2020. Lockdown was not great for my waistline. 
+Firstly in February, I fell awkwardly when bouldering and tore my ACL. After a year of getting my fitness in some kind of order, having trained for and run a 10k in the autumn and climbing regularly 2 times a week this was a low ebb. I was probably in my best shape post 2020. Lockdown was not great for my waistline. C’est la vie.
 
-In around April it then became clear that the job I’d had for the last 10 years had run its course. This meant leaving somewhere that I loved working, with people who I loved working with. 
+Then In around April it  became clear that the job I’d had for the last 10 years had run its course. This meant leaving somewhere that I loved working, with people who I loved working with. 
 
 I was advised by my physio that I could probably get back to cycling and easy running within a few months of the injury. It took about 6 months for me to feel comfortable running without any pain. The main thing stopping me after that was probably my mood. I tried a few times to pick up again, but never got into the rhythm of regular exercise. 
 
