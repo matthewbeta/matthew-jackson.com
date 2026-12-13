@@ -1,5 +1,5 @@
 ---
-title: Running Claude
+title: Running on Claude
 date: 2026-12-13
 draft: true
 ---
